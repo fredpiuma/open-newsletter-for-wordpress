@@ -23,21 +23,37 @@ O slug, o text domain, os prefixos (`Newsletter*`, `TNP_*`, `tnp-*`, `newsletter
 - instalar o Open Newsletter sobre um site que já usava o Newsletter e manter todos os dados (assinantes, listas, newsletters, estatísticas);
 - voltar ao Newsletter original quando quiser (as alterações no banco são apenas aditivas).
 
-**Importante:** o código usa a pasta `newsletter/` como slug. Use o ZIP gerado por `tools/build-zip.sh`, que contém a pasta `newsletter/`. Não deixe o Newsletter original e o Open Newsletter ativos ao mesmo tempo: o Open Newsletter detecta isso e não é carregado, exibindo um aviso.
+**Importante:** o código usa a pasta `newsletter/` como slug. Use o zip dos releases, que contém a pasta `newsletter/`. Não deixe o Newsletter original e o Open Newsletter ativos ao mesmo tempo: o Open Newsletter detecta isso e não é carregado, exibindo um aviso.
 
 Add-ons escritos para o plugin original continuam sendo detectados pelos mesmos nomes de classe/hook (por exemplo `NewsletterWoocommerce`). Eles não são distribuídos aqui nem consultados em nenhum catálogo remoto.
 
 ## Instalação
 
+**[Baixar o plugin (zip da última versão)](https://github.com/fredpiuma/open-newsletter-for-wordpress/releases/latest/download/open-newsletter.zip)**
+
+Esse zip tem só os arquivos do plugin, já com a pasta `newsletter/` que o código usa como slug. Não use o "Source code (zip)" do GitHub para instalar: ele traz arquivos de desenvolvimento e a pasta fica com o nome errado.
+
+### Pelo painel do WordPress
+
+1. Baixe o zip pelo link acima.
+2. Em **Plugins → Adicionar novo → Enviar plugin**, escolha o arquivo e clique em **Instalar agora**.
+3. Ative o **Open Newsletter**.
+
+Para atualizar, envie o zip da versão nova da mesma forma e confirme a substituição da versão instalada.
+
+### Pelo WP-CLI
+
 ```bash
-git clone https://github.com/fredpiuma/open-newsletter-for-wordpress.git
-cd open-newsletter-for-wordpress
-tools/build-zip.sh          # gera dist/open-newsletter-9.3.0.zip (com a pasta newsletter/)
+wp plugin install https://github.com/fredpiuma/open-newsletter-for-wordpress/releases/latest/download/open-newsletter.zip --force --activate
 ```
 
-Envie o ZIP em *Plugins → Adicionar novo → Enviar plugin* e ative.
+O mesmo comando instala e atualiza: o `--force` substitui a versão instalada pela última, já que o plugin não tem atualização automática pelo painel.
 
-Requisitos: WordPress 5.6+ e PHP 7.0+ (testado com PHP 8.3).
+Requer WordPress 5.6+ e PHP 7.0+ (testado com PHP 8.3).
+
+### Lançar uma versão
+
+Veja a seção "Versões e releases" do [AGENTS.md](AGENTS.md). O histórico de mudanças está no [CHANGELOG.md](CHANGELOG.md).
 
 ## Idiomas
 

@@ -22,6 +22,7 @@ Portadas as correções e novidades do Newsletter original até a 9.2.9. O recur
 ### Alterado
 - A edição de newsletters usa o compositor v3 (o v2 continua para presets e automações).
 - Corrigido o aviso de `search_page` indefinido na lista de assinantes.
+- Instalação pelo zip do último release (painel e WP-CLI) documentada no README; o zip é gerado e anexado automaticamente a cada release.
 - Versão `9.3.0`. Nenhuma mudança destrutiva no banco: tudo é aditivo e compatível com o original.
 
 ## 9.2.9 — 2026-11-06
